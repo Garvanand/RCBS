@@ -15,12 +15,12 @@ export function BalanceDisplay({
   subLabel,
   size = "md",
   className,
-  currency = "USD",
-}: BalanceDisplayProps) {
-  const formatted = new Intl.NumberFormat("en-US", {
-    style: "currency",
-    currency,
-  }).format(amount)
+    currency = "INR",
+  }: BalanceDisplayProps) {
+    const formatted = new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency,
+    }).format(amount)
 
   const [symbol, ...rest] = formatted.split(/(?=\d)/)
   const integerPart = rest.join("").split(".")[0]

@@ -25,19 +25,19 @@ import { cn } from "@/lib/utils"
 const mockAccounts = [
   {
     id: "acc_1",
-    name: "Primary Checking",
+    name: "Savings Account",
     number: "****9021",
-    available: 12450.50,
-    ledger: 13100.00,
-    type: "CHECKING",
+    available: 124500.50,
+    ledger: 131000.00,
+    type: "SAVINGS",
   },
   {
     id: "acc_2",
-    name: "High-Yield Savings",
+    name: "Current Account",
     number: "****4432",
-    available: 45000.00,
-    ledger: 45000.00,
-    type: "SAVINGS",
+    available: 450000.00,
+    ledger: 450000.00,
+    type: "CURRENT",
   },
 ]
 
@@ -45,33 +45,33 @@ const mockTransactions = [
   {
     id: "tx_1",
     date: "Jan 23, 2026",
-    description: "STARBUCKS COFFEE #1239",
+    description: "SWIGGY / LUNCH ORDER",
     category: "Food & Drink",
-    amount: -12.45,
+    amount: -450.00,
     status: "PENDING",
   },
   {
     id: "tx_2",
     date: "Jan 22, 2026",
-    description: "PAYROLL / RESIDENT TECH CORP",
+    description: "SALARY / TECH SOLUTIONS INDIA",
     category: "Income",
-    amount: 4200.00,
+    amount: 85000.00,
     status: "POSTED",
   },
   {
     id: "tx_3",
     date: "Jan 21, 2026",
-    description: "VERIZON WIRELESS PMT",
+    description: "RELIANCE JIO INFOPMT",
     category: "Utilities",
-    amount: -85.00,
+    amount: -799.00,
     status: "POSTED",
   },
   {
     id: "tx_4",
     date: "Jan 20, 2026",
-    description: "ATM WITHDRAWAL / BRANCH 44",
+    description: "ATM WITHDRAWAL / HDFC BANK",
     category: "Cash",
-    amount: -200.00,
+    amount: -5000.00,
     status: "POSTED",
   },
 ]
@@ -103,9 +103,9 @@ export default function DashboardPage() {
         <div className="flex items-start gap-3">
           <ShieldAlert className="mt-0.5 h-5 w-5 text-amber-600" />
           <div className="space-y-1">
-            <h4 className="text-sm font-semibold text-amber-900">Annual Regulatory Disclosure Required</h4>
+            <h4 className="text-sm font-semibold text-amber-900">RBI Annual Regulatory Disclosure</h4>
             <p className="text-xs text-amber-800 leading-relaxed">
-              To remain in compliance with RCBS-2026 guidelines, please review and acknowledge your updated Terms of Service and Privacy Policy. Your access to international transfers may be limited until completed.
+              To remain in compliance with RBI-2026 guidelines, please review and acknowledge your updated Terms of Service and Privacy Policy. Your access to international transfers (LRS) may be limited until completed.
             </p>
             <Button variant="link" className="h-auto p-0 text-xs font-semibold text-amber-900 underline underline-offset-4">
               Review Disclosures
@@ -146,10 +146,10 @@ export default function DashboardPage() {
                     size="sm" 
                     className="opacity-60"
                   />
-                  <div className="flex flex-col gap-0.5 items-end">
+                    <div className="flex flex-col gap-0.5 items-end">
                     <span className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Pending Holds</span>
                     <span className="text-sm font-bold tabular-nums">
-                      {new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(account.ledger - account.available)}
+                      {new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(account.ledger - account.available)}
                     </span>
                   </div>
                 </div>
@@ -239,7 +239,7 @@ export default function DashboardPage() {
                     "text-right text-xs font-bold tabular-nums",
                     tx.amount > 0 ? "text-emerald-600" : "text-zinc-900"
                   )}>
-                    {tx.amount > 0 ? "+" : ""}{new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(tx.amount)}
+                    {tx.amount > 0 ? "+" : ""}{new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" }).format(tx.amount)}
                   </TableCell>
                 </TableRow>
               ))}
