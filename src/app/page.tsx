@@ -7,13 +7,13 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-white font-sans text-zinc-900">
       {/* Institutional Header */}
       <header className="sticky top-0 z-50 border-b bg-white/80 backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded bg-zinc-900 text-white">
-              <Landmark className="h-5 w-5" />
+          <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+            <div className="flex items-center gap-2">
+              <div className="flex h-8 w-8 items-center justify-center rounded bg-zinc-900 text-white">
+                <Landmark className="h-5 w-5" />
+              </div>
+              <span className="text-xl font-bold tracking-tight">Resident Bank</span>
             </div>
-            <span className="text-xl font-bold tracking-tight">RCBS</span>
-          </div>
           <nav className="hidden items-center gap-8 text-sm font-medium text-zinc-600 md:flex">
             <Link href="#personal" className="transition-colors hover:text-zinc-900">Personal</Link>
             <Link href="#business" className="transition-colors hover:text-zinc-900">Business</Link>
@@ -40,14 +40,14 @@ export default function Home() {
         <section className="relative overflow-hidden py-24 sm:py-32">
           <div className="mx-auto max-w-7xl px-6">
             <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
-              <div>
-                <div className="mb-8 flex items-center gap-2 text-sm font-semibold text-emerald-600">
-                  <ShieldCheck className="h-4 w-4" />
-                  <span>FDIC Insured up to $250,000</span>
-                </div>
-                <h1 className="text-5xl font-bold tracking-tight text-zinc-900 sm:text-7xl">
-                  Institutional Banking for Modern Residents.
-                </h1>
+                <div>
+                  <div className="mb-8 flex items-center gap-2 text-sm font-semibold text-emerald-600">
+                    <ShieldCheck className="h-4 w-4" />
+                    <span>DICGC Insured up to ₹5,00,000</span>
+                  </div>
+                  <h1 className="text-5xl font-bold tracking-tight text-zinc-900 sm:text-7xl">
+                    Institutional Banking for Modern Indians.
+                  </h1>
                 <p className="mt-8 text-xl leading-relaxed text-zinc-600">
                   Experience a core banking system built on safety, traceability, and operational excellence. 
                   Designed for those who demand institutional-grade reliability.
@@ -63,43 +63,43 @@ export default function Home() {
                   </Button>
                 </div>
               </div>
-              <div className="relative lg:ml-auto">
-                <div className="relative rounded-2xl border bg-white p-8 shadow-2xl">
-                  <div className="mb-6 flex items-center justify-between">
-                    <div className="space-y-1">
-                      <p className="text-sm font-medium text-zinc-500">Available Balance</p>
-                      <p className="text-3xl font-bold">$142,502.12</p>
-                    </div>
-                    <div className="h-12 w-12 rounded-full bg-zinc-100 flex items-center justify-center">
-                      <Lock className="h-6 w-6 text-zinc-400" />
-                    </div>
-                  </div>
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between rounded-lg border bg-zinc-50 p-4">
-                      <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded bg-emerald-100 flex items-center justify-center">
-                          <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium">Direct Deposit</p>
-                          <p className="text-xs text-zinc-500">Posted Jan 22, 2026</p>
-                        </div>
+                <div className="relative lg:ml-auto">
+                  <div className="relative rounded-2xl border bg-white p-8 shadow-2xl">
+                    <div className="mb-6 flex items-center justify-between">
+                      <div className="space-y-1">
+                        <p className="text-sm font-medium text-zinc-500">Available Balance</p>
+                        <p className="text-3xl font-bold">₹1,42,502.12</p>
                       </div>
-                      <p className="font-semibold text-emerald-600">+$4,250.00</p>
-                    </div>
-                    <div className="flex items-center justify-between rounded-lg border bg-zinc-50 p-4 opacity-50">
-                      <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded bg-zinc-200 flex items-center justify-center">
-                          <Clock className="h-4 w-4 text-zinc-500" />
-                        </div>
-                        <div>
-                          <p className="text-sm font-medium">External Transfer</p>
-                          <p className="text-xs text-zinc-500">Pending Authorization</p>
-                        </div>
+                      <div className="h-12 w-12 rounded-full bg-zinc-100 flex items-center justify-center">
+                        <Lock className="h-6 w-6 text-zinc-400" />
                       </div>
-                      <p className="font-semibold">-$1,200.00</p>
                     </div>
-                  </div>
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between rounded-lg border bg-zinc-50 p-4">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded bg-emerald-100 flex items-center justify-center">
+                            <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">NEFT Credit</p>
+                            <p className="text-xs text-zinc-500">Posted Jan 22, 2026</p>
+                          </div>
+                        </div>
+                        <p className="font-semibold text-emerald-600">+₹85,000.00</p>
+                      </div>
+                      <div className="flex items-center justify-between rounded-lg border bg-zinc-50 p-4 opacity-50">
+                        <div className="flex items-center gap-3">
+                          <div className="h-8 w-8 rounded bg-zinc-200 flex items-center justify-center">
+                            <Clock className="h-4 w-4 text-zinc-500" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-medium">UPI Transfer</p>
+                            <p className="text-xs text-zinc-500">Pending Authorization</p>
+                          </div>
+                        </div>
+                        <p className="font-semibold">-₹5,200.00</p>
+                      </div>
+                    </div>
                   <div className="mt-6 border-t pt-6">
                     <div className="flex items-center gap-2 text-xs font-medium text-zinc-400">
                       <ShieldCheck className="h-3 w-3" />
@@ -150,31 +150,31 @@ export default function Home() {
       {/* Institutional Footer */}
       <footer className="border-t bg-white py-12">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Landmark className="h-5 w-5" />
-                <span className="text-lg font-bold">RCBS</span>
+            <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-4">
+              <div className="space-y-4">
+                <div className="flex items-center gap-2">
+                  <Landmark className="h-5 w-5" />
+                  <span className="text-lg font-bold">Resident Bank</span>
+                </div>
+                <p className="text-sm text-zinc-500">
+                  The Resident Banking India System is a simulation of institutional-grade financial infrastructure.
+                </p>
               </div>
-              <p className="text-sm text-zinc-500">
-                The Resident Consumer Banking System (RCBS) is a simulation of institutional-grade financial infrastructure.
-              </p>
+              {["Services", "Company", "Legal"].map((title, i) => (
+                <div key={i} className="space-y-4">
+                  <h4 className="text-sm font-bold uppercase tracking-wider text-zinc-900">{title}</h4>
+                  <ul className="space-y-2 text-sm text-zinc-500">
+                    <li><Link href="#" className="hover:text-zinc-900 transition-colors">Savings Accounts</Link></li>
+                    <li><Link href="#" className="hover:text-zinc-900 transition-colors">Corporate Banking</Link></li>
+                    <li><Link href="#" className="hover:text-zinc-900 transition-colors">Privacy Policy</Link></li>
+                    <li><Link href="#" className="hover:text-zinc-900 transition-colors">RBI Guidelines</Link></li>
+                  </ul>
+                </div>
+              ))}
             </div>
-            {["Services", "Company", "Legal"].map((title, i) => (
-              <div key={i} className="space-y-4">
-                <h4 className="text-sm font-bold uppercase tracking-wider text-zinc-900">{title}</h4>
-                <ul className="space-y-2 text-sm text-zinc-500">
-                  <li><Link href="#" className="hover:text-zinc-900 transition-colors">Personal Banking</Link></li>
-                  <li><Link href="#" className="hover:text-zinc-900 transition-colors">Business Accounts</Link></li>
-                  <li><Link href="#" className="hover:text-zinc-900 transition-colors">Privacy Policy</Link></li>
-                  <li><Link href="#" className="hover:text-zinc-900 transition-colors">Terms of Service</Link></li>
-                </ul>
-              </div>
-            ))}
-          </div>
-          <div className="mt-12 border-t pt-8 text-center text-xs text-zinc-400">
-            <p>© 2026 Resident Consumer Banking System. All rights reserved. Member FDIC. Equal Housing Lender.</p>
-          </div>
+            <div className="mt-12 border-t pt-8 text-center text-xs text-zinc-400">
+              <p>© 2026 Resident Bank India. All rights reserved. Member DICGC. Equal Housing Lender.</p>
+            </div>
         </div>
       </footer>
     </div>

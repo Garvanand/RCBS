@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Resident Consumer Banking System",
-  description: "Institutional-grade digital banking platform for residents.",
+  title: "Resident Bank India",
+  description: "Institutional-grade digital banking platform for India.",
 };
 
 export default function RootLayout({

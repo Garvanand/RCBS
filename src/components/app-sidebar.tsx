@@ -132,10 +132,10 @@ export function AppSidebar() {
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" className="h-12">
               <UserCircle className="h-5 w-5" />
-              <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden">
-                <span className="text-sm font-medium">Resident User</span>
-                <span className="text-xs text-muted-foreground">ID: RCBS-90210</span>
-              </div>
+                <div className="flex flex-col truncate group-data-[collapsible=icon]:hidden">
+                  <span className="text-sm font-medium">Resident User</span>
+                  <span className="text-xs text-muted-foreground">ID: RBI-90210</span>
+                </div>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
