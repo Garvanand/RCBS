@@ -1,14 +1,18 @@
-export type AccountStatus = 'PENDING_KYC' | 'ACTIVE' | 'SUSPENDED' | 'BLOCKED' | 'CLOSED';
-export type KYCStatus = 'NONE' | 'SUBMITTED' | 'VERIFIED' | 'REJECTED';
-export type TransactionType = 'DEPOSIT' | 'WITHDRAWAL' | 'TRANSFER' | 'FEE' | 'ADJUSTMENT';
-export type TransactionStatus = 'PENDING' | 'COMPLETED' | 'FAILED' | 'REVERSED';
+export type AccountStatus = 'PENDING_KYC' | 'ACTIVE' | 'SUSPENDED' | 'BLOCKED' | 'CLOSED' | 'DORMANT';
+export type KYCStatus = 'unverified' | 'partially_verified' | 'fully_verified' | 'suspended' | 'blocked';
+export type TransactionType = 'transfer' | 'deposit' | 'withdrawal' | 'adjustment' | 'interest' | 'fee';
+export type TransactionStatus = 'pending' | 'completed' | 'failed' | 'reversed';
+export type PostingStatus = 'pending' | 'posted' | 'voided' | 'reversed';
+export type OwnershipRole = 'primary' | 'joint' | 'authorized';
 
 export interface Profile {
   id: string;
   full_name: string;
   kyc_status: KYCStatus;
-  user_state: AccountStatus;
-  risk_score: number;
+  risk_level: 'low' | 'medium' | 'high' | 'critical';
+  kyc_data: any;
+  last_login_at?: string;
+  is_locked: boolean;
   created_at: string;
   updated_at: string;
 }
@@ -19,22 +23,35 @@ export interface Account {
   account_number: string;
   account_type: string;
   balance: number;
+  available_balance: number;
   currency: string;
   status: AccountStatus;
+  interest_rate: number;
+  accrued_interest: number;
+  last_activity_at: string;
+  dormant_since?: string;
+  escheatment_status: 'active' | 'pending' | 'escheated';
+  is_frozen: boolean;
   created_at: string;
   updated_at: string;
+  closed_at?: string;
 }
 
-export interface Transaction {
+export interface AccountHold {
   id: string;
-  from_account_id: string | null;
-  to_account_id: string | null;
+  account_id: string;
   amount: number;
-  transaction_type: TransactionType;
-  status: TransactionStatus;
-  idempotency_key: string;
-  description: string | null;
-  reference_id: string | null;
-  metadata: any;
+  status: 'active' | 'released' | 'expired' | 'applied';
+  reason: string;
+  reference_id?: string;
+  expires_at?: string;
   created_at: string;
+}
+
+export interface Beneficiary {
+  id: string;
+  account_id: string;
+  name: string;
+  relationship: string;
+  allocation_percentage: number;
 }

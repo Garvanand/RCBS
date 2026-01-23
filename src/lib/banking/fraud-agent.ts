@@ -2,6 +2,10 @@ import { supabaseAdmin } from '@/lib/supabase';
 import { AuditService } from './audit-service';
 
 export class FraudAgent {
+  /**
+   * Institutional-grade fraud analysis.
+   * Performs deep inspection of transactions and user behavior.
+   */
   static async analyzeTransaction(transactionId: string): Promise<void> {
     const { data: tx, error: txError } = await supabaseAdmin
       .from('transactions')
@@ -14,27 +18,40 @@ export class FraudAgent {
     const reasons: string[] = [];
     let severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL' = 'LOW';
 
-    // Rule 1: High Amount
+    // Rule 1: High Amount (Single)
     if (tx.amount > 10000) {
-      reasons.push('High value transaction (> $10,000)');
+      reasons.push('High value transaction exceeding $10,000 threshold');
       severity = 'HIGH';
     }
 
-    // Rule 2: Velocity Check (Simplified)
-    const oneMinuteAgo = new Date(Date.now() - 60000).toISOString();
-    const { count, error: countError } = await supabaseAdmin
+    // Rule 2: Hourly Velocity Check
+    const oneHourAgo = new Date(Date.now() - 3600000).toISOString();
+    const { count: hourlyCount } = await supabaseAdmin
       .from('transactions')
       .select('*', { count: 'exact', head: true })
       .or(`from_account_id.eq.${tx.from_account_id},to_account_id.eq.${tx.to_account_id}`)
-      .gte('created_at', oneMinuteAgo);
+      .gte('created_at', oneHourAgo);
 
-    if (!countError && count && count > 5) {
-      reasons.push('High transaction velocity (> 5 tx/min)');
-      severity = 'MEDIUM';
+    if (hourlyCount && hourlyCount > 5) {
+      reasons.push(`Rapid fire transactions detected (${hourlyCount} in 60 mins)`);
+      severity = severity === 'HIGH' ? 'CRITICAL' : 'HIGH';
+    }
+
+    // Rule 3: Daily Velocity Check
+    const oneDayAgo = new Date(Date.now() - 86400000).toISOString();
+    const { count: dailyCount } = await supabaseAdmin
+      .from('transactions')
+      .select('*', { count: 'exact', head: true })
+      .or(`from_account_id.eq.${tx.from_account_id},to_account_id.eq.${tx.to_account_id}`)
+      .gte('created_at', oneDayAgo);
+
+    if (dailyCount && dailyCount > 20) {
+      reasons.push(`Abnormal daily transaction volume (${dailyCount} in 24 hrs)`);
+      severity = 'HIGH';
     }
 
     if (reasons.length > 0) {
-      await this.flagTransaction(tx, reasons.join(', '), severity);
+      await this.flagTransaction(tx, reasons.join('; '), severity);
     }
   }
 
@@ -63,15 +80,16 @@ export class FraudAgent {
       new_values: { reason, severity }
     });
 
-    // If critical, auto-suspend profile
-    if (severity === 'CRITICAL' && userId) {
-      await supabaseAdmin.from('profiles').update({ user_state: 'SUSPENDED' }).eq('id', userId);
+    // If critical, auto-freeze source account
+    if (severity === 'CRITICAL' && tx.from_account_id) {
+      await supabaseAdmin.from('accounts').update({ is_frozen: true }).eq('id', tx.from_account_id);
+      
       await AuditService.log({
         actor_id: 'FRAUD_AGENT',
-        action: 'ACCOUNT_AUTO_SUSPENDED',
-        resource_type: 'PROFILE',
-        resource_id: userId,
-        new_values: { reason: 'Critical fraud alert' }
+        action: 'ACCOUNT_HARD_FROZEN',
+        resource_type: 'ACCOUNT',
+        resource_id: tx.from_account_id,
+        new_values: { reason: 'Autonomous freeze due to critical fraud signal' }
       });
     }
   }
